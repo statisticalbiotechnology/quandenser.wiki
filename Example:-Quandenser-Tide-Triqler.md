@@ -7,7 +7,7 @@ An example run including downstream analysis with Triqler can be downloaded here
   - [Windows install](http://crux.ms/tutorials/install.html#WINDOWS) (no need to install Thermo MSFileReader)
   - [OS X install](http://crux.ms/tutorials/install.html#OSX)
   - [Linux install](http://crux.ms/tutorials/install.html)
-- Python 2 or 3: [Download and install Anaconda](https://www.anaconda.com/distribution/#download-section) or [Download and install stand alone Python](https://www.python.org/downloads/)
+- Python 2 or 3: [Download and install stand alone Python](https://www.python.org/downloads/) or [Download and install Anaconda](https://www.anaconda.com/distribution/#download-section)
 - [Triqler](https://github.com/statisticalbiotechnology/triqler): Install by running `pip install triqler` (for Anaconda, first [install pip](https://anaconda.org/anaconda/pip))
 
 ## Run example (Windows)
