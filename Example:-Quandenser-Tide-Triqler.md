@@ -17,7 +17,7 @@ To run this example, follow the steps below:
 0. these steps assume that both Quandenser and Crux are included in the [PATH environment variable](https://helpdeskgeek.com/windows-10/add-windows-path-environment-variable/), otherwise, run the commands with the respective installation directories, e.g. instead of `quandenser ...`, use `C:\Program files
 1. extract the zip files in the mzML folder, such that all the extracted mzML files are in the `mzML` folder.
 2. open a Command prompt window, e.g. by pressing `Win+R`, typing `cmd.exe` and pressing Enter
-3. navigate to the folder where you downloaded the example files, e.g.:
+3. in the command prompt, navigate to the folder where you downloaded the example files, e.g.:
 
         cd C:\Users\matthew\Downloads\Quandenser_example
 
