@@ -14,36 +14,41 @@ An example run including downstream analysis with Triqler can be downloaded here
 
 To run this example, follow the steps below:
 
-0. these steps assume that both Quandenser and Crux are included in the [PATH environment variable](https://helpdeskgeek.com/windows-10/add-windows-path-environment-variable/), otherwise, run the commands from the respective installation directories
+0. these steps assume that both Quandenser and Crux are included in the [PATH environment variable](https://helpdeskgeek.com/windows-10/add-windows-path-environment-variable/), otherwise, run the commands with the respective installation directories, e.g. instead of `quandenser ...`, use `C:\Program files
 1. extract the zip files in the mzML folder, such that all the extracted mzML files are in the `mzML` folder.
-2. run Quandenser, set the memory used for dinosaur to an appropriate value for your system, e.g. 50/75% of your available RAM:
+2. open a Command prompt window, e.g. by pressing `Win+R`, typing `cmd.exe` and pressing Enter
+3. navigate to the folder where you downloaded the example files, e.g.:
+
+        cd C:\Users\matthew\Downloads\Quandenser_example
+
+4. run Quandenser, set the memory used for dinosaur to an appropriate value for your system, e.g. 50/75% of your available RAM:
 
         quandenser --batch file_list.txt --max-missing 3 --dinosaur-memory 16G
 
    You can verify that Quandenser succeeded if there is a file called `Quandenser_output/consensus_spectra/MaRaCluster.consensus.part1.ms2`.
 
-3. run [tide-index](http://crux.ms/commands/tide-index.html) on the fasta file. This indexes the theoretical spectra based on the fasta file, so the search can be performed very quickly:
+5. run [tide-index](http://crux.ms/commands/tide-index.html) on the fasta file. This indexes the theoretical spectra based on the fasta file, so the search can be performed very quickly:
 
         crux tide-index --missed-cleavages 2 --mods-spec 2M+15.9949 --decoy-format protein-reverse iprg2016_with_labels.fasta iprg2016_with_labels.fasta.index
 
-4. run [tide-search](http://crux.ms/commands/tide-search.html) on the consensus spectra files:
+6. run [tide-search](http://crux.ms/commands/tide-search.html) on the consensus spectra files:
 
         crux tide-search --precursor-window 20 --precursor-window-type ppm --concat T Quandenser_output/consensus_spectra/MaRaCluster.consensus.part*.ms2 iprg2016_with_labels.fasta.index
 
-5. run [percolator](http://crux.ms/commands/percolator.html) on the search results to increase the number of significant PSMs and calculate q-values:
+7. run [percolator](http://crux.ms/commands/percolator.html) on the search results to increase the number of significant PSMs and calculate q-values:
 
         crux percolator --top-match 1 crux-output/tide-search.txt
 
    You can verify that Percolator succeeded if there is a file called `crux_output/percolator.target.psms.txt`.
-6. combine the Quandenser output with the search results from percolator:
+8. combine the Quandenser output with the search results from percolator:
 
         python -m triqler.convert.quandenser --file_list_file file_list.txt --psm_files crux-output/percolator.target.psms.txt,crux-output/percolator.decoy.psms.txt Quandenser_output/Quandenser.feature_groups.tsv
 
-7. run Triqler to get a list of differentially expressed proteins:
+9. run Triqler to get a list of differentially expressed proteins:
 
         python -m triqler --fold_change_eval 0.8 triqler_input.tsv
 
-8. you should now see the results in the files `proteins.<i>vs<j>.tsv` where the proteins are sorted by the probability of differential abundance.
+10. you should now see the results in the files `proteins.<i>vs<j>.tsv` where the proteins are sorted by the probability of differential abundance.
 
 ## Run example (Linux)
 
