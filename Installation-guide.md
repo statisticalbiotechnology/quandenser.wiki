@@ -1,5 +1,7 @@
 Download the installer for your platform of choice here: https://github.com/statisticalbiotechnology/quandenser/releases
 
+Also, Quandenser needs Java >= 1.6 to be installed to run Dinosaur: [Java installation instructions](https://java.com/en/download/help/download_options.xml)
+
 ## Windows
 
 1. Extract the `win64.zip` file (or `win32.zip` if you happen to still have a 32-bit Windows installation)
