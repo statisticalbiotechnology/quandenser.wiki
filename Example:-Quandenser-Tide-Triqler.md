@@ -1,4 +1,4 @@
-An example run including downstream analysis with Triqler can be downloaded here: https://app.box.com/s/kp4219dc22l3gq27014nms8oco594c2i
+An example run including downstream analysis with Triqler can be downloaded here: https://app.box.com/s/kp4219dc22l3gq27014nms8oco594c2i (2.0 GB)
 
 ## Prerequisites
 
