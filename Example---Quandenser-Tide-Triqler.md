@@ -20,6 +20,8 @@ To run this example, follow the steps below:
 
         quandenser --batch file_list.txt --max-missing 3 --dinosaur-memory 16G
 
+   You can verify that Quandenser succeeded if there is a file called `Quandenser_output/consensus_spectra/MaRaCluster.consensus.part1.ms2`.
+
 3. run [tide-index](http://crux.ms/commands/tide-index.html) on the fasta file. This indexes the theoretical spectra based on the fasta file, so the search can be performed very quickly:
 
         crux tide-index --missed-cleavages 2 --mods-spec 2M+15.9949 --decoy-format protein-reverse iprg2016_with_labels.fasta iprg2016_with_labels.fasta.index
@@ -32,6 +34,7 @@ To run this example, follow the steps below:
 
         crux percolator --top-match 1 crux-output/tide-search.txt
 
+   You can verify that Percolator succeeded if there is a file called `crux_output/percolator.target.psms.txt`.
 6. combine the Quandenser output with the search results from percolator:
 
         python -m triqler.convert.quandenser --file_list_file file_list.txt --psm_files crux-output/percolator.target.psms.txt,crux-output/percolator.decoy.psms.txt Quandenser_output/Quandenser.feature_groups.tsv
