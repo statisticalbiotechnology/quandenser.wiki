@@ -4,7 +4,7 @@ An example run including downstream analysis with Triqler can be downloaded here
 
 - Quandenser: [Installation guide](Installation-guide)
 - Crux toolkit: [Download](http://crux.ms/download.html)
-  - [Windows install](http://crux.ms/tutorials/install.html#WINDOWS) (you might need to install the Visual C++ 2013/2017 runtime libraries, but no need to install Thermo MSFileReader)
+  - [Windows install](http://crux.ms/tutorials/install.html#WINDOWS) (depending on the Crux version you might need to install the Visual C++ 2013/2017 runtime libraries, but no need to install Thermo MSFileReader)
   - [OS X install](http://crux.ms/tutorials/install.html#OSX)
   - [Linux install](http://crux.ms/tutorials/install.html)
 - Python 2 or 3: [Download and install stand alone Python](https://www.python.org/downloads/) or [Download and install Anaconda](https://www.anaconda.com/distribution/#download-section)
