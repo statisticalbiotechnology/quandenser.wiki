@@ -29,11 +29,23 @@ To run this example, follow the steps below:
 
 5. run [tide-index](http://crux.ms/commands/tide-index.html) on the fasta file. This indexes the theoretical spectra based on the fasta file, so the search can be performed very quickly:
 
-        crux tide-index --missed-cleavages 2 --mods-spec 2M+15.9949 --decoy-format protein-reverse iprg2016_with_labels.fasta iprg2016_with_labels.fasta.index
+        crux tide-index --missed-cleavages 2 --mods-spec 2M+15.9949 ^
+            --decoy-format protein-reverse iprg2016_with_labels.fasta ^
+            iprg2016_with_labels.fasta.index
 
 6. run [tide-search](http://crux.ms/commands/tide-search.html) on the consensus spectra files:
 
-        crux tide-search --precursor-window 20 --precursor-window-type ppm --concat T Quandenser_output/consensus_spectra/MaRaCluster.consensus.part*.ms2 iprg2016_with_labels.fasta.index
+        crux tide-search --precursor-window 20 --precursor-window-type ppm --concat T ^
+            Quandenser_output/consensus_spectra/MaRaCluster.consensus.part1.ms2 ^
+            iprg2016_with_labels.fasta.index
+
+   note that in this case, we only have 1 consensus spectra file. If you have a bigger dataset with multiple consensus spectra files, you need to provide each of them separated by spaces, e.g.
+
+        crux tide-search --precursor-window 20 --precursor-window-type ppm --concat T ^
+            Quandenser_output/consensus_spectra/MaRaCluster.consensus.part1.ms2 ^ 
+            Quandenser_output/consensus_spectra/MaRaCluster.consensus.part2.ms2 ^ 
+            Quandenser_output/consensus_spectra/MaRaCluster.consensus.part3.ms2 ^
+            iprg2016_with_labels.fasta.index
 
 7. run [percolator](http://crux.ms/commands/percolator.html) on the search results to increase the number of significant PSMs and calculate q-values:
 
@@ -42,7 +54,9 @@ To run this example, follow the steps below:
    You can verify that Percolator succeeded if there is a file called `crux_output/percolator.target.psms.txt`.
 8. combine the Quandenser output with the search results from percolator:
 
-        python -m triqler.convert.quandenser --file_list_file file_list.txt --psm_files crux-output/percolator.target.psms.txt,crux-output/percolator.decoy.psms.txt Quandenser_output/Quandenser.feature_groups.tsv
+        python -m triqler.convert.quandenser --file_list_file file_list.txt ^
+            --psm_files crux-output/percolator.target.psms.txt,crux-output/percolator.decoy.psms.txt ^
+            Quandenser_output/Quandenser.feature_groups.tsv
 
 9. run Triqler to get a list of differentially expressed proteins:
 
